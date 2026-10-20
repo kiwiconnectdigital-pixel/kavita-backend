@@ -1,5 +1,20 @@
 const mongoose = require("mongoose");
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 const SubjectSchema = new mongoose.Schema({
   subjectName: {
     type: String,
@@ -23,6 +38,12 @@ const SubjectSchema = new mongoose.Schema({
 });
 
 const ResultSchema = new mongoose.Schema({
+  // Link to the Student collection
+  studentId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Student"
+  },
+
   studentName: {
     type: String,
     required: true
@@ -43,11 +64,6 @@ const ResultSchema = new mongoose.Schema({
     required: true
   },
 
-  examName: {
-    type: String,
-    required: true
-  },
-
   examType: {
     type: String,
     enum: [
@@ -60,6 +76,18 @@ const ResultSchema = new mongoose.Schema({
       "Other"
     ],
     default: "Annual Exam"
+  },
+
+  // Result session, e.g. June 2026
+  examMonth: {
+    type: String,
+    enum: MONTHS
+  },
+
+  examYear: {
+    type: Number,
+    min: 2000,
+    max: 2100
   },
 
   subjects: [SubjectSchema],
@@ -87,7 +115,8 @@ const ResultSchema = new mongoose.Schema({
 
   remarks: {
     type: String,
-    default: ""
+    default: "",
+    maxlength: 300
   },
 
   isNewResult: {

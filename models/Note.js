@@ -13,6 +13,10 @@ const NoteSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
+  pdf: {
+    type: String,
+    default: ""
+  },
   createdAt: {
     type: Date,
     default: Date.now
